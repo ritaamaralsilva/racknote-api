@@ -22,6 +22,11 @@ From the repository root:
 
 ```bash
 cp .env.example .env
+```
+
+Edit `.env` and replace `POSTGRES_PASSWORD` with your own password before starting the database. Keep `.env` private and do not commit it.
+
+```bash
 docker compose up -d
 ```
 
@@ -57,6 +62,8 @@ The Compose service exposes PostgreSQL on the host port set by `POSTGRES_PORT` i
 - Database: `racknote`
 - Username: `racknote`
 - Password: the local value in `.env`
+
+For an existing PostgreSQL volume, changing `.env` alone does not change the database password. Update the PostgreSQL user's password separately and then update `.env` to match.
 
 To stop the database without deleting its data:
 
