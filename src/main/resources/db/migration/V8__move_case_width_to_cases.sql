@@ -1,6 +1,20 @@
 ALTER TABLE cases
   ADD COLUMN width_hp integer;
 
+-- V5 seeds rows under a different name, leaving this duplicate case empty.
+DELETE FROM cases c
+WHERE c.name = 'Rita - Main Case'
+  AND NOT EXISTS (
+    SELECT 1
+    FROM case_rows r
+    WHERE r.case_id = c.id
+  )
+  AND EXISTS (
+    SELECT 1
+    FROM cases main_case
+    WHERE main_case.name = 'Rita Silva - Main Case'
+  );
+
 DO $$
 BEGIN
   IF EXISTS (
