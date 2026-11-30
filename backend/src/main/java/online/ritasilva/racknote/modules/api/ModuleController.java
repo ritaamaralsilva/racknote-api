@@ -1,12 +1,11 @@
 package online.ritasilva.racknote.modules.api;
 
+import java.util.List;
+import online.ritasilva.racknote.modules.domain.ModuleEntity;
 import online.ritasilva.racknote.modules.repo.ModuleRepository;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/modules")
@@ -22,14 +21,27 @@ public class ModuleController {
     @GetMapping
     public List<ModuleResponse> list() {
         return repo.findAll().stream()
-        .map(m -> new ModuleResponse(
-            m.getId(),
-            m.getName(),
-            m.getBrand(),
-            m.getPanelWidthHp(),
-            m.getPanelHeightU(),
-            m.getImagePath()
-        ))
+        .map(ModuleController::toResponse)
         .toList();
+    }
+
+    private static ModuleResponse toResponse(
+        ModuleEntity module
+    ) {
+        return new ModuleResponse(
+            module.getId(),
+            module.getName(),
+            module.getBrand(),
+            module.getPanelWidthHp(),
+            module.getPanelHeightU(),
+            module.getImagePath(),
+            module.getDescription(),
+            module.getDepthMm(),
+            module.getFunctions(),
+            module.getPowerPlus12vMa(),
+            module.getPowerMinus12vMa(),
+            module.getPowerPlus5vMa(),
+            module.getCreatedAt()
+        );
     }
 }
