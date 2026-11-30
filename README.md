@@ -91,3 +91,25 @@ cd frontend
 npm test -- --watch=false
 npm run build
 ```
+
+### Browser end-to-end tests
+
+The Playwright tests exercise the Angular UI, Spring Boot API, Flyway migrations, and PostgreSQL together. They cover rendering the case, submitting a review request and checking its persistence and duplicate handling, and navigating the account previews and 404 page.
+
+Requirements: Java 21, Node.js, Docker Desktop with the Docker CLI and Compose available, and free local ports 14200 and 18080. Install the frontend dependencies and Chromium once:
+
+```bash
+cd frontend
+npm ci
+npx playwright install chromium
+```
+
+Run the tests from `frontend/`:
+
+```bash
+npm run test:e2e
+```
+
+Each run starts its own temporary PostgreSQL container with an ephemeral password and no persistent database volume, then starts the backend and frontend on the test ports. It does not use the development `.env` or database. The test services and container are stopped when the run finishes; do not expose the test backend to the network. Test traces on failure are stored under `frontend/test-results/`, which is ignored by Git.
+
+The account pages are still previews: the browser tests do not test real authentication or email delivery.
