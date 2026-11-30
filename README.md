@@ -25,11 +25,10 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Start the backend in one terminal:
+Start the backend from the repository root in one terminal:
 
 ```bash
-cd backend
-./scripts/env.sh ./mvnw spring-boot:run
+./backend/scripts/dev.sh
 ```
 
 Start the frontend in another terminal:
@@ -42,6 +41,12 @@ npm start
 Open <http://localhost:4200>. The Angular dev server proxies `/api` requests to `http://localhost:8080`.
 
 The seeded main-case endpoint is available at <http://localhost:8080/api/cases/main>, and the health endpoint is <http://localhost:8080/racknote/alive>.
+
+## Module catalog
+
+Open <http://localhost:4200/modules/new> or choose **Add new module** to request a module by manufacturer and model. The request is stored as pending; it does not create a catalog entry.
+
+The backend startup script enables the `local-review` profile for local development only. This profile binds the backend to `127.0.0.1`; do not expose it through a network proxy. `POST /api/module-review-requests` is disabled without the profile, and `GET /api/modules` lists approved catalog entries. Authentication, the review backoffice, and approval are not yet implemented. Existing case and placement endpoints are not private; keep the API local.
 
 ## PostgreSQL and pgAdmin
 
