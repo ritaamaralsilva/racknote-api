@@ -1,0 +1,98 @@
+<section class="auth-workspace" aria-labelledby="auth-title">
+  <div class="auth-card">
+    <p class="eyebrow">RACKNOTE ACCOUNT</p>
+    @switch (mode) {
+      @case ('login') {
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="intro">Sign in to your Racknote account.</p>
+      }
+      @case ('signup') {
+        <h1 id="auth-title">Create your account</h1>
+        <p class="intro">Start building your modular workspace.</p>
+      }
+      @case ('forgot-password') {
+        <h1 id="auth-title">Forgot your password?</h1>
+        <p class="intro">Enter your email to request a password reset.</p>
+      }
+      @case ('reset-password') {
+        <h1 id="auth-title">Reset your password</h1>
+        <p class="intro">Choose a new password for your account.</p>
+      }
+      @case ('verify-email') {
+        <h1 id="auth-title">Verify your email</h1>
+        <p class="intro">Email verification will be available when account services are connected.</p>
+      }
+    }
+
+    <p class="notice" role="status">
+      Account features are not available yet. This is a frontend preview; no information is sent.
+    </p>
+
+    @if (mode !== 'verify-email') {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (hasEmail) {
+          <label class="field" for="email">
+            <span class="field-label">EMAIL</span>
+            <input id="email" type="email" formControlName="email" autocomplete="email"
+              [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+              [attr.aria-describedby]="form.controls.email.touched && form.controls.email.invalid ? 'email-error' : null" />
+          </label>
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="field-error" id="email-error">Enter a valid email address.</p>
+          }
+        }
+        @if (hasPassword) {
+          <label class="field" for="password">
+            <span class="field-label">PASSWORD</span>
+            <input id="password" type="password" formControlName="password"
+              [attr.autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+              [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+              [attr.aria-describedby]="form.controls.password.touched && form.controls.password.invalid ? 'password-error' : null" />
+          </label>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <p class="field-error" id="password-error">
+              {{ hasConfirmation ? 'Enter a password with at least 8 characters.' : 'Enter your password.' }}
+            </p>
+          }
+        }
+        @if (hasConfirmation) {
+          <label class="field" for="confirm-password">
+            <span class="field-label">CONFIRM PASSWORD</span>
+            <input id="confirm-password" type="password" formControlName="confirmPassword" autocomplete="new-password"
+              [attr.aria-invalid]="form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || passwordsMismatch)"
+              [attr.aria-describedby]="form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || passwordsMismatch) ? 'confirm-error' : null" />
+          </label>
+          @if (form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || passwordsMismatch)) {
+            <p class="field-error" id="confirm-error">Passwords must match.</p>
+          }
+        }
+        @if (mode === 'login') {
+          <a class="forgot-link" routerLink="/forgot-password">Forgot password?</a>
+        }
+        @if (submitted() && (form.invalid || passwordsMismatch)) {
+          <p class="field-error" role="alert">Please correct the highlighted fields.</p>
+        }
+        @if (unavailable()) {
+          <p class="notice" role="status">Account services are not connected. Nothing was submitted.</p>
+        }
+        <button type="submit">
+          @switch (mode) {
+            @case ('login') { Sign in }
+            @case ('signup') { Create account }
+            @case ('forgot-password') { Request reset }
+            @case ('reset-password') { Reset password }
+          }
+        </button>
+      </form>
+    }
+
+    <div class="auth-links">
+      @if (mode === 'login') {
+        <span>New to Racknote? <a routerLink="/signup">Create an account</a></span>
+      } @else {
+        <a routerLink="/login">Back to sign in</a>
+      }
+      <a routerLink="/">Back to my case</a>
+    </div>
+  </div>
+</section>
