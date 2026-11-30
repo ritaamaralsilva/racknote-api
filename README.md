@@ -1,104 +1,77 @@
-# Racknote API
+# Racknote
 
-Racknote is a backend API for managing **Eurorack modular synthesizer cases** and their physical structure (cases, rows, width (HP), height (U) ), with the goal of later supporting module placements and patch metadata.
+Racknote is a full-stack application for managing Eurorack modular synthesizer cases, rows, modules, and placements.
 
-This project is being developed as a personal project to accommodate my own needs, as an artist that plays with modular synthesisers, with an emphasis on:
+## Repository structure
 
-- clean domain modeling
-- explicit data invariants
-- database-first design with migrations
-- production-oriented project structure
+- `backend/` — Java 21, Spring Boot, Spring Data JPA, PostgreSQL, and Flyway.
+- `frontend/` — Angular and TypeScript.
+- `docker-compose.yml` — local PostgreSQL database.
 
-It is intentionally focused on backend engineering rather than UI.
+The backend and frontend remain independently runnable applications. The frontend development server proxies API requests to the backend.
 
----
+## Requirements
 
-## Domain overview
-
-In Eurorack systems:
-
-- A **case** has a fixed width (measured in HP)
-- A case is composed of **rows**
-- All rows in a case share the same width
-- Each row has a vertical height (measured in U)
-- Modules are placed inside rows and must respect physical constraints
-
-These constraints are modeled explicitly in the database and domain layer, rather than being left to frontend logic.
-
----
-
-## Current features
-
-- PostgreSQL schema managed via **Flyway**
-- Domain entities:
-  - `Case` (name, width)
-  - `CaseRow` (row index, height)
-- Enforced invariants:
-  - a case cannot exist without rows
-  - row widths are derived from the case (single source of truth)
-- Read-only endpoint exposing the case layout for frontend rendering
-
-### API example
-
-GET /api/cases/main
-
-
-Returns the full layout of the main Eurorack case (case metadata + ordered rows), ready to be consumed by a frontend grid renderer.
-
----
-
-## Tech stack
-
-- **Java 21**
-- **Spring Boot**
-- **Spring Data JPA**
-- **PostgreSQL**
-- **Flyway**
-- **Docker** (local database)
-- Feature-first package organization
-
----
-
-## Project structure
-
-The codebase is organized by **feature**, with layers inside each feature:
-
-cases/
-api/ // controllers and DTOs
-domain/ // JPA entities
-repo/ // repositories
-
-
-This mirrors common structure in larger production codebases and keeps domain boundaries explicit.
-
----
-
-## Running locally
-
-### Requirements
 - Java 21
-- Docker
+- Node.js and npm
+- Docker Desktop with Docker Compose
 
-### Start the database
+## First-time setup
+
+From the repository root:
+
 ```bash
+cp .env.example .env
 docker compose up -d
-Run the application
+```
+
+Start the backend in one terminal:
+
+```bash
+cd backend
 ./scripts/env.sh ./mvnw spring-boot:run
+```
 
-Current Status:
-This project is actively evolving.
+Start the frontend in another terminal:
 
-## Planned next steps include:
+```bash
+cd frontend
+npm start
+```
 
-- module placements within rows
+Open <http://localhost:4200>. The Angular dev server proxies `/api` requests to `http://localhost:8080`.
 
-- validation rules (no overlap, no overflow)
+The seeded main-case endpoint is available at <http://localhost:8080/api/cases/main>, and the health endpoint is <http://localhost:8080/racknote/alive>.
 
-- read-optimized projections for rack rendering
+## PostgreSQL and pgAdmin
 
-- authentication once write operations are introduced
+The Compose service exposes PostgreSQL on the host port set by `POSTGRES_PORT` in `.env` (5433 by default). For pgAdmin, use:
 
-Notes:
-This API is backend-focused by design.
+- Host: `localhost`
+- Port: `5433`
+- Database: `racknote`
+- Username: `racknote`
+- Password: the local value in `.env`
 
-A separate frontend (React / Next.js) will consume it for visual rack layout and interaction (emulation of a modular synth patch) to log.
+To stop the database without deleting its data:
+
+```bash
+docker compose down
+```
+
+## Validation
+
+Backend tests:
+
+```bash
+cd backend
+./mvnw test
+```
+
+Frontend tests and production build:
+
+```bash
+cd frontend
+npm test -- --watch=false
+npm run build
+```
