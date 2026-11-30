@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Load .env (docker-style vars)
-if [ -f .env ]; then
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
+
+# Load the repository-root .env (docker-style vars).
+if [ -f "$REPO_ROOT/.env" ]; then
   set -a
-  source .env
+  source "$REPO_ROOT/.env"
   set +a
 fi
 
