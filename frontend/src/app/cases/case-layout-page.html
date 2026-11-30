@@ -1,0 +1,55 @@
+<section class="workspace" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">YOUR SETUP</p>
+      <h1 id="page-title">Case layout</h1>
+    </div>
+    <span class="live-indicator"><span></span> LOCAL WORKSPACE</span>
+  </div>
+
+  @if (state() === 'loading') {
+    <p class="notice" role="status">Loading your case…</p>
+  } @else if (state() === 'error') {
+    <div class="notice error" role="alert">
+      <strong>Could not load the case layout.</strong>
+      <span>Check that the Racknote API is running, then refresh this page.</span>
+    </div>
+  } @else if (caseLayout(); as layout) {
+    <article class="case-card">
+      <header class="case-header">
+        <div>
+          <p class="eyebrow">MAIN CASE</p>
+          <h2>{{ layout.rackCase.name }}</h2>
+        </div>
+        <div class="case-size">
+          <strong>{{ layout.rackCase.widthHp }}</strong>
+          <span>HP WIDE</span>
+        </div>
+      </header>
+
+      <div class="rack">
+        @for (row of layout.rows; track row.id) {
+          <section class="rack-row" [attr.aria-label]="'Row ' + row.rowIndex">
+            <div class="row-meta">
+              <span class="row-number">{{ row.rowIndex.toString().padStart(2, '0') }}</span>
+              <span class="row-height">{{ row.heightU }}U</span>
+            </div>
+            <div
+              class="row-canvas"
+              [style.--case-width-hp]="layout.rackCase.widthHp"
+              [style.--row-height-u]="row.heightU"
+              [attr.aria-label]="row.heightU + 'U row, ' + layout.rackCase.widthHp + 'HP wide, empty'"
+            >
+              <span class="row-empty">EMPTY ROW</span>
+            </div>
+          </section>
+        }
+      </div>
+
+      <footer class="case-footer">
+        <span>{{ layout.rows.length }} ROWS</span>
+        <span>LAYOUT SAVED LOCALLY</span>
+      </footer>
+    </article>
+  }
+</section>

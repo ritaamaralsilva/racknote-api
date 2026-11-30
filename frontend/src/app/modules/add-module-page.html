@@ -1,0 +1,49 @@
+<section class="workspace" aria-labelledby="page-title">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">YOUR MODULE CATALOG</p>
+      <h1 id="page-title">Request a module</h1>
+    </div>
+    <a class="back-link" routerLink="/">Back to my case</a>
+  </div>
+
+  <form class="module-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <section class="form-section" aria-labelledby="identity-title">
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h2 id="identity-title">Module identity</h2>
+          <p>Submit the manufacturer and model for review before the module is added to the catalog.</p>
+        </div>
+      </div>
+      <div class="fields-grid">
+        <label class="field">
+          <span class="field-label">MANUFACTURER <span class="required">*</span></span>
+          <input formControlName="brand" autocomplete="organization" placeholder="e.g. Make Noise" maxlength="120" />
+          @if (form.controls.brand.touched && form.controls.brand.invalid) {
+            <span class="field-error">Manufacturer is required.</span>
+          }
+        </label>
+        <label class="field">
+          <span class="field-label">MODEL NAME <span class="required">*</span></span>
+          <input formControlName="name" placeholder="e.g. Maths" maxlength="160" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <span class="field-error">Model name is required.</span>
+          }
+        </label>
+      </div>
+    </section>
+    @if (errorMessage()) {
+      <p class="form-message error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+      <p class="form-message success" role="status">{{ successMessage() }}</p>
+    }
+    <footer class="form-footer">
+      <p><span class="required">*</span> Required fields</p>
+      <button type="submit" [disabled]="saving()">
+        {{ saving() ? 'Submitting…' : 'Submit for review' }}
+      </button>
+    </footer>
+  </form>
+</section>

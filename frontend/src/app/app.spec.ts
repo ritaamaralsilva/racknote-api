@@ -1,60 +1,21 @@
-import { provideHttpClient } from '@angular/common/http';
-import {
-  HttpTestingController,
-  provideHttpClientTesting,
-} from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('loads and renders the main case layout', () => {
+  it('provides navigation to the case and module form', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/cases/main').flush({
-      rackCase: {
-        id: 'case-1',
-        name: 'Rita Silva - Main Case',
-        widthHp: 104,
-      },
-      rows: [
-        { id: 'row-1', rowIndex: 1, heightU: 3 },
-        { id: 'row-2', rowIndex: 2, heightU: 1 },
-      ],
-    });
-    fixture.detectChanges();
-
-    const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelector('h2')?.textContent).toContain(
-      'Rita Silva - Main Case',
-    );
-    expect(element.querySelector('.case-size strong')?.textContent).toBe('104');
-    expect(element.querySelectorAll('.rack-row')).toHaveLength(2);
-    expect(element.textContent).toContain('3U');
-  });
-
-  it('shows an error when the API cannot load the case', () => {
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-
-    TestBed.inject(HttpTestingController)
-      .expectOne('/api/cases/main')
-      .flush(
-        { message: 'Unavailable' },
-        { status: 503, statusText: 'Service Unavailable' },
-      );
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent).toContain(
-      'Could not load the case layout.',
-    );
+    const links = fixture.nativeElement.querySelectorAll('nav a');
+    expect(links).toHaveLength(2);
+    expect(links[1].textContent).toContain('Add new module');
   });
 });

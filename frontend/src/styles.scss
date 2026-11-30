@@ -19,3 +19,17 @@ body {
   min-height: 100vh;
   margin: 0;
 }
+
+.eyebrow,
+.live-indicator,
+.case-size span,
+.row-number,
+.row-height,
+.row-empty,
+.case-footer,
+.field-label,
+.field-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
