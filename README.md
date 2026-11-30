@@ -47,6 +47,10 @@ Open <http://localhost:4200>. The Angular dev server proxies `/api` requests to 
 
 The seeded main-case endpoint is available at <http://localhost:8080/api/cases/main>, and the health endpoint is <http://localhost:8080/racknote/alive>.
 
+## Account pages
+
+The sign-in, sign-up, password recovery, password reset and email verification pages are frontend previews only. They validate form input but do not send or store credentials, create accounts, send emails or authenticate users. Cases and API endpoints are not protected by these pages.
+
 ## Module catalog
 
 Open <http://localhost:4200/modules/new> or choose **Add new module** to request a module by manufacturer and model. The request is stored as pending; it does not create a catalog entry.
